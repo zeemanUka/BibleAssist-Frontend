@@ -1,35 +1,67 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import { Header } from "./components/Header";
+import { HealthStatus } from "./components/HealthStatus";
+import { LookupForm } from "./components/LookupForm";
+import { AudioUpload } from "./components/AudioUpload";
+import { LiveVerseFeed } from "./components/LiveVerseFeed";
+import { VerseCard } from "./components/VerseCard";
+import { WsInfoPanel } from "./components/WsInfoPanel";
+import { VerseSearchPanel } from "./components/VerseSearchPanel";
+import { LiveMicRecorder } from "./components/LiveMicRecorder";
+import { motion } from "framer-motion";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [lastLookup, setLastLookup] = useState(null);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900 text-slate-50">
+      <Header />
+      <main className="flex-1 flex flex-col items-center px-4 py-4">
+        <div className="w-full max-w-6xl space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <motion.h1
+                className="text-lg text-slate-100"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+              >
+                Live Bible verse companion
+              </motion.h1>
+              <motion.p
+                className="text-xs text-slate-500"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.05 }}
+              >
+                Type or speak references; see verses instantly across connected devices.
+              </motion.p>
+            </div>
+            <HealthStatus />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div className="lg:col-span-2 space-y-4">
+              <LookupForm onResult={setLastLookup} />
+              <AudioUpload onResult={setLastLookup} />
+              <LiveMicRecorder />  
+              <VerseSearchPanel />
+              <WsInfoPanel />
+            </div>
+            <div className="space-y-4">
+              <LiveVerseFeed />
+              {lastLookup && (
+                <VerseCard
+                  reference={lastLookup.reference}
+                  verses={lastLookup.verses}
+                  highlight
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
