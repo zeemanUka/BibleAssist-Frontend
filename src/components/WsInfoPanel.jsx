@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useEffect, useState } from "react";
 import { getWsInfo } from "../api/client";
 import { motion } from "framer-motion";

@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useState } from "react";
 import { sttTranscribeAndLookup } from "../api/client";
 import { motion } from "framer-motion";

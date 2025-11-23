@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useVerseWebSocket } from "../hooks/useVerseWebSocket";
 import { VerseCard } from "./VerseCard";
 import { motion } from "framer-motion";

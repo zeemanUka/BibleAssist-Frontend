@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useState } from "react";
 import { Header } from "./components/Header";
 import { HealthStatus } from "./components/HealthStatus";

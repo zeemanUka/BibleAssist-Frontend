@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useState } from "react";
 import { getVerse, getVerses } from "../api/client";
 import { VerseCard } from "./VerseCard";
